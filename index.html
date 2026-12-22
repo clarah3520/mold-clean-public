@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mold Guidance Research</title>
+<meta name="description" content="How Canadian and US guides tell residents to clean up mold, compared side by side.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: an illustrated field guide. A home page with a house cross-section as the map, then one page per topic. */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --raised:#f8f9fc; --ink:#101527; --muted:#5a6278; --line:#e1e4ec;
+  --accent:#3046e0; --accent-soft:#e7eafd; --spot:#e8a317; --spot-soft:#fdf1d6;
+  --good:#0c6d3b; --good-soft:#dcf3e9; --bad:#d0443a; --bad-soft:#fbe3e1;
+  --house:#cfd5e3; --house-fill:#ffffff; --water:#7aa5e8;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Plus Jakarta Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --radius:16px; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0d1020; --surface:#161a2e; --raised:#1b2036; --ink:#eef0f7; --muted:#a0a7bd; --line:#272c46;
+  --accent:#8c9bff; --accent-soft:#232a55; --spot:#f5c25c; --spot-soft:#3a2f14;
+  --good:#4cc795; --good-soft:#163428; --bad:#f07468; --bad-soft:#3d1d1b;
+  --house:#3a4166; --house-fill:#1b2036; --water:#6f95d6; color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:20px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 18px/1 var(--display);letter-spacing:-.01em;white-space:nowrap}
+.brand svg{flex:none}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{font:600 14px var(--body);color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+@media (max-width:860px){.bar{flex-wrap:wrap;gap:6px;padding-block:10px 8px}nav{margin-left:0;width:100%}}
+
+main{padding-block:32px 72px}
+section[data-view]{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;animation:fade .35s ease}
+section[data-view] > *,.fig > *{min-width:0}
+@keyframes fade{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){section[data-view]{animation:none}}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.04;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;font-weight:700}
+h3{font-size:17px;line-height:1.3;font-weight:700}
+p{margin:0;max-width:66ch}
+.lead{font-size:17px;color:var(--muted)}
+.muted{color:var(--muted)}
+.eyebrow{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.head{display:grid;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;min-width:0}
+
+/* home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:center}
+@media (max-width:900px){.hero{grid-template-columns:1fr}}
+.hero-text{display:grid;gap:18px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:800 28px/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+.house{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px}
+.house svg{display:block;width:100%;height:auto}
+.hot{cursor:pointer}
+.hot circle.ring{fill:none;stroke:var(--spot);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion: reduce){.hot circle.ring{animation:none;opacity:.5}}
+.hot:hover circle.dot,.hot:focus-visible circle.dot{fill:var(--accent)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:grid;gap:10px;align-content:start;position:relative}
+.step .n{font:500 12px var(--mono);color:var(--muted)}
+.step svg{width:44px;height:44px}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.tile{display:grid;gap:10px;align-content:start;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.tile .go{font:600 14px var(--body);color:var(--accent)}
+.tag{justify-self:start;display:inline-block;font:500 11px var(--mono);letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:var(--raised);border:1px solid var(--line);color:var(--muted)}
+
+/* figures */
+.fig{display:grid;gap:14px}
+.fig svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+
+/* materials */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mcard{display:grid;gap:10px;text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.mcard:hover{border-color:var(--accent)}
+.mcard[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mcard strong{font:700 15px/1.3 var(--display)}
+.stack{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--line)}
+.stack span{height:100%;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion: reduce){.stack span{transition:none}}
+.mmeta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+select,input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+input[type=search]{flex:1 1 220px;min-width:0}
+.clear{font:600 13px var(--body);background:none;border:none;color:var(--accent);cursor:pointer;padding:6px}
+
+/* tables */
+.tbl{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl table{min-width:760px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--raised)}
+tbody tr:hover td{background:var(--raised)}
+tr.group td{font:700 13px var(--display);color:var(--accent);background:var(--accent-soft)}
+td.k{font-weight:700;min-width:170px}
+.act{display:inline-block;font:600 12px var(--body);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.a-clean{background:var(--good-soft);color:var(--good)}
+.a-discard{background:var(--bad-soft);color:var(--bad)}
+.a-pro{background:var(--spot-soft);color:color-mix(in srgb,var(--spot) 70%,var(--ink))}
+
+/* compare sub-tabs */
+.seg{display:flex;gap:6px;overflow-x:auto;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%}
+.seg button{font:600 13.5px var(--body);color:var(--muted);background:none;border:none;border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.seg button[aria-selected="true"]{background:var(--accent);color:#fff}
+.bleach{display:grid;gap:8px}
+.brow{display:grid;grid-template-columns:150px auto 1fr;gap:12px;align-items:center;font-size:14px}
+@media (max-width:560px){.brow{grid-template-columns:1fr auto}.brow .why{grid-column:1/-1}}
+
+/* professional prose */
+.prose{display:grid;gap:16px}
+.prose h3{font-size:20px;margin-top:14px}
+.prose ul{margin:0;padding-left:20px;max-width:82ch}
+.prose li{margin:5px 0}
+.pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pstage{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.pstage svg{width:36px;height:36px}
+.pstage p{font-size:13.5px;color:var(--muted)}
+
+/* sources */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.slist{list-style:none;margin:0;padding:0}
+.slist li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.slist li:last-child{border-bottom:none}
+.date{font:500 12px var(--mono);color:var(--muted);white-space:nowrap}
+footer{border-top:1px solid var(--line);padding-block:24px;color:var(--muted);font-size:13px}
+
+/* ---------- public overview ---------- */
+body{font-size:16.5px}
+.chip{justify-self:start;font-size:13.5px;padding:4px 12px;border-radius:999px;background:var(--spot-soft);color:var(--ink);margin:0}
+.num{flex:none;display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font:700 15px/1 var(--body)}
+.pill{display:inline-block;font:600 12.5px var(--body);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.p-clean{background:var(--good-soft);color:var(--good)}
+.p-discard{background:var(--bad-soft);color:var(--bad)}
+.p-pro{background:var(--spot-soft);color:color-mix(in srgb,var(--spot) 70%,var(--ink))}
+.jump{display:grid;gap:8px}
+.jump .lbl{font-size:13.5px;color:var(--muted);font-weight:600}
+.rooms{display:flex;flex-wrap:wrap;gap:6px}
+.rooms button{font:600 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.rooms button .num{width:1.6rem;height:1.6rem;font-size:13px}
+.rooms button:hover{border-color:var(--accent)}
+.rooms button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.matpick{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px;max-width:100%}
+.spot{cursor:pointer}
+.spot circle.dot{fill:var(--accent);stroke:var(--house-fill);stroke-width:3}
+.spot text{fill:#fff;font:700 16px var(--body);pointer-events:none}
+.spot circle.ring{fill:none;stroke:var(--spot);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-out infinite}
+.spot:hover circle.dot,.spot:focus-visible circle.dot{stroke:var(--spot);stroke-width:4}
+.spot:focus{outline:none}
+.spot[aria-pressed="true"] circle.dot{fill:var(--spot)}
+.spot[aria-pressed="true"] text{fill:#101527}
+.panel{background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius);padding:20px;display:grid;gap:16px;scroll-margin-top:84px}
+.phead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
+.phead h2{display:flex;align-items:center;gap:10px}
+.phead .go{font:600 14px var(--body);color:var(--accent);text-decoration:none}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px;align-items:start}
+.mat{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.mat h3{font-size:16px}
+.mat .top{display:grid;gap:6px}
+.mat p{font-size:14.5px}
+.counts{font-size:12.5px;color:var(--muted)}
+.mat details summary{font:600 13.5px var(--body);color:var(--accent);cursor:pointer}
+.gl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}
+.gl li{display:grid;gap:2px;font-size:13.5px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gl li:last-child{border-bottom:0;padding-bottom:0}
+.gl .hd{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gl .meta{color:var(--muted);font-size:12.5px}
+.hstep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hstep button{font:700 15px/1.25 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;min-height:48px}
+.hstep button .num{background:var(--house);color:var(--ink)}
+.hstep button:hover{border-color:var(--accent)}
+.hstep button[aria-current="step"]{border-color:var(--accent);background:var(--accent-soft)}
+.hstep button[aria-current="step"] .num{background:var(--accent);color:#fff}
+@media (max-width:760px){.hstep{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:22px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:900px){.three{grid-template-columns:1fr}}
+.leadlist{padding-left:1.2rem;margin:0;display:grid;gap:10px;font-size:16.5px}
+.vstack{display:grid;gap:10px}
+.sbox details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--raised)}
+.sbox summary{cursor:pointer;font:700 15px var(--body)}
+.sbox details[open]>summary{margin-bottom:10px}
+.sbox details>*+*{margin-top:8px}
+.sbox details p{font-size:14.5px}
+.list{padding-left:1.2rem;margin:0;display:grid;gap:6px;font-size:15px}
+.helpt{color:var(--muted);font-size:14px}
+.warnnote{border-left:4px solid var(--bad);background:var(--bad-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px}
+.brow2{display:grid;grid-template-columns:8.5em auto 1fr;gap:10px;align-items:center;font-size:13.5px;padding:5px 0;border-bottom:1px solid var(--line)}
+.brow2:last-child{border-bottom:0}
+@media (max-width:560px){.brow2{grid-template-columns:1fr auto}.brow2 .why{grid-column:1/-1}}
+.level{border:2px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.level h3{display:flex;align-items:center;gap:8px;font-size:17px}
+.level h3 svg{width:22px;height:22px;flex:none}
+.level p{font-size:15px}
+.level .helpt{color:var(--ink);opacity:.8}
+.level ul{padding-left:1.2rem;margin:0;display:grid;gap:3px;font-size:14.5px}
+.level.small{border-color:var(--good);background:var(--good-soft)}
+.level.small h3 svg{color:var(--good)}
+.level.medium{border-color:var(--spot);background:var(--spot-soft)}
+.level.medium h3 svg{color:color-mix(in srgb,var(--spot) 70%,var(--ink))}
+.level.large{border-color:var(--bad);background:var(--bad-soft)}
+.level.large h3 svg{color:var(--bad)}
+.sqfig{display:grid;gap:8px;margin:0}
+.sqfig svg{display:block;width:100%;height:auto}
+.sqfig figcaption{color:var(--muted);font-size:13.5px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:2px;margin:0}
+legend{font-weight:700;padding:0 6px;font-size:14.5px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-size:14.5px}
+.opt input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--accent);padding:0}
+#checker{display:grid;gap:10px}
+.result{border-width:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hcard{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:10px;align-content:start}
+.hcard h3{font-size:17px}
+.hcard h4{font:700 14px var(--body);margin:4px 0 0}
+.hcard .go{font:600 14px var(--body)}
+
+.hstep{scroll-margin-top:84px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ph{margin:0;display:grid;gap:6px;align-content:start}
+.ph-frame{aspect-ratio:4/3;border:2px dashed var(--house);border-radius:12px;background:var(--bg);display:grid;place-items:center;align-content:center;gap:4px;color:var(--muted);font-size:13px;text-align:center;padding:8px}
+.ph-frame svg{width:28px;height:28px}
+.ph figcaption{font-size:13.5px;color:var(--ink)}
+.mat .ph-frame{aspect-ratio:16/9}
+.mcard .ph-frame{aspect-ratio:16/9;font-size:12px}
+.mcard .ph-frame svg{width:22px;height:22px}
+.chat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.chat{grid-template-columns:1fr}}
+.chatbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-rows:auto 1fr auto;min-height:480px;overflow:hidden}
+.chathead{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chathead b{font:700 16px var(--body)}
+.soon{font:600 12px var(--body);padding:3px 10px;border-radius:999px;background:var(--spot-soft);color:color-mix(in srgb,var(--spot) 70%,var(--ink))}
+.msgs{padding:18px;display:grid;gap:12px;align-content:start;background:var(--raised)}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px}
+.msg.bot{background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;justify-self:start}
+.msg.me{background:var(--accent);color:#fff;border-bottom-right-radius:4px;justify-self:end}
+.sugg{display:flex;flex-wrap:wrap;gap:8px}
+.sugg button{font:600 13.5px var(--body);color:var(--accent);background:var(--surface);border:1px solid var(--accent);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.compose{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.compose input{flex:1;min-width:0;font-size:16px}
+.compose button{font:700 14px var(--body);color:#fff;background:var(--accent);border:0;border-radius:10px;padding:0 18px;cursor:pointer;min-height:44px}
+.sbox .hero-text,.jump{grid-template-columns:minmax(0,1fr)}
+.matpick{width:100%}
+@media (max-width:900px){.sbox .hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.sbox{padding:16px}.panel{padding:14px}}
+.intro{display:grid;gap:10px;max-width:46rem}
+.sbox>h2{display:flex;align-items:center;gap:10px}
+.sbox .hero{align-items:start}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.flow li{border:2px solid var(--line);border-left-width:6px;border-radius:12px;padding:10px 14px;font-size:15px;background:var(--surface)}
+.flow b{display:block;font-size:15.5px}
+.flow .f1{border-left-color:var(--water)}.flow .f2{border-left-color:var(--spot)}.flow .f3{border-left-color:var(--good)}
+.stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.stepnav button{font:700 15px var(--body);border-radius:999px;padding:10px 20px;cursor:pointer;min-height:44px}
+.stepnav .next{color:#fff;background:var(--accent);border:2px solid var(--accent);margin-left:auto}
+.stepnav .back{color:var(--ink);background:var(--surface);border:2px solid var(--line)}
+.three details,.sbox>details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--raised)}
+.hstep button span:last-child{min-width:0}
+
+/* ---------- Saugeen edition ---------- */
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:520px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.p-housing{background:var(--spot-soft);color:color-mix(in srgb,var(--spot) 70%,var(--ink))}
+.p-wash{background:var(--good-soft);color:var(--good)}
+.mat{border-top:4px solid var(--line)}
+.mat.k-clean,.mat.k-wash{border-top-color:var(--good)}
+.mat.k-discard{border-top-color:var(--bad)}
+.mat.k-housing{border-top-color:var(--spot)}
+.mtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px}
+.mat .what{color:var(--muted);font-size:13.5px;margin-top:-4px}
+.mat .ph figcaption{color:var(--muted);font-size:12.5px}
+.mnote{border-left:3px solid var(--spot);padding-left:10px;font-size:14px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;align-items:start}
+.mlist .mat{background:var(--surface)}
+.mtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{font:600 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:7px}
+.filters button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.filters i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot-clean{background:var(--good)}.dot-discard{background:var(--bad)}.dot-housing{background:var(--spot)}
+#mq{flex:1 1 240px;max-width:360px;font-size:16px}
+.contacts{margin:0;display:grid;gap:12px}
+.contacts div{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.contacts div:last-child{border-bottom:0;padding-bottom:0}
+.contacts dt{font:700 15px var(--body)}
+.contacts dd{margin:0;font-size:15px}
+.contacts a{white-space:nowrap;font-weight:700}
+.contacts dd.blank{height:24px;border-bottom:1.5px dashed var(--house)}
+.contacts div:has(dd.blank){border-bottom:0}
+details.hcard summary{font:700 17px var(--display);cursor:pointer}
+details.hcard[open] summary{margin-bottom:6px}
+.panel .mats{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.panel .mat{padding:12px 14px;gap:6px}
+.panel .mat .ph-frame{aspect-ratio:5/2;font-size:12px}
+.panel .mat .ph-frame svg{width:20px;height:20px}
+.panel .mat .ph figcaption,.panel .mat .what{display:none}
+.contacts{gap:8px}
+.contacts div{padding-bottom:8px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mat{grid-template-columns:minmax(0,1fr)}
+.mat .ph{min-width:0}
+.stepnav a{font:700 15px var(--body);border-radius:999px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.stepnav a.next{color:#fff;background:var(--accent);border:2px solid var(--accent);margin-left:auto}
+.stepnav a.back{color:var(--ink);background:var(--surface);border:2px solid var(--line)}
+section[data-view]>.sbox{margin-top:8px}
+.homehead{display:grid;gap:10px;max-width:44rem;padding-top:8px}
+.homehead h1{font-size:clamp(34px,5vw,52px)}
+.homehead p{font-size:18px}
+.homecards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:960px){.homecards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.homecards{grid-template-columns:1fr}}
+.hc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:10px;align-content:start;text-decoration:none;color:var(--ink);min-height:200px;transition:border-color .15s,transform .15s}
+.hc:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hc .num{position:absolute;top:16px;right:16px}
+.hc b{font:700 19px var(--display)}
+.hc>span:last-child{color:var(--muted);font-size:15px}
+.hico svg{width:56px;height:56px;display:block}
+.askcard{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:18px 22px;text-decoration:none;color:var(--ink)}
+.askcard>span:nth-child(2){display:grid;gap:2px;flex:1 1 220px}
+.askcard b{font:700 18px var(--display)}
+.askcard .go{font:700 15px var(--body);color:var(--accent)}
+.callblank{min-height:160px;border:1.5px dashed var(--house);border-radius:12px}
+.care{background:var(--accent-soft);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.banners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:860px){.banners{grid-template-columns:1fr}}
+#call .callblank{min-height:260px}
+.sgrid{align-items:start}
+.sgrid>*{align-content:start}
+.more1{display:grid;gap:14px}
+.more1 .two{gap:14px}
+details.roomy{border:1px solid var(--line);border-radius:14px;padding:16px 22px;background:var(--raised)}
+details.roomy summary{font:700 16px var(--body)}
+details.roomy[open]>summary{margin-bottom:12px}
+details.roomy p,details.roomy li{font-size:15px;line-height:1.6}
+details.roomy p+p{margin-top:10px}
+.lookrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.lookrow .list{gap:10px}
+@media (max-width:860px){.lookrow{grid-template-columns:1fr}}
+.hcard.bleach{background:var(--bad-soft);border:2px solid var(--bad)}
+.hcard.bleach h3{color:var(--bad)}
+.roomsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;gap:24px;align-items:start}
+.roomleft{display:grid;gap:12px;position:sticky;top:84px}
+.roomleft .lbl{font:600 15px var(--body);color:var(--muted);margin:0}
+.roomsplit .panel{min-height:100%}
+.roomsplit .panel .mats{grid-template-columns:minmax(0,1fr)}
+.roomsplit .panel .mat{grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-items:start}
+.roomsplit .panel .mat .ph{grid-row:span 4}
+.roomsplit .panel .mat .ph-frame{aspect-ratio:4/3}
+.roomsplit .panel .mat>*:not(.ph){grid-column:2}
+@media (max-width:900px){.roomsplit{grid-template-columns:minmax(0,1fr)}.roomleft{position:static}}
+@media (max-width:520px){.roomsplit .panel .mat{grid-template-columns:minmax(0,1fr)}.roomsplit .panel .mat .ph{grid-row:auto}.roomsplit .panel .mat>*:not(.ph){grid-column:1}}
+.roomleft .house{padding:6px}
+#srclist{grid-template-columns:minmax(0,1fr);max-width:820px}
+.srcline{max-width:none;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin:0;line-height:1.7}
+.srcline a{color:var(--muted);text-underline-offset:2px}
+.srcline a:hover{color:var(--accent)}
+.fnote{display:grid;gap:6px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Mold Cleaning Guidance, home">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--accent)"/><circle cx="10" cy="11" r="3" fill="var(--spot)"/><circle cx="17" cy="9" r="2" fill="var(--spot)"/><circle cx="18" cy="17" r="3.5" fill="var(--spot)"/><circle cx="10" cy="19" r="1.6" fill="var(--spot)"/></svg>
+      Mold Cleaning Guidance
+    </a>
+    <nav aria-label="Pages">
+      <a href="#home">Home</a><a href="#mold">Is it mold?</a><a href="#before">Before you start</a><a href="#size">How big is it?</a><a href="#rooms">Room by room</a><a href="#contact">Who to contact</a><a href="#ask">Ask a question</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- HOME -->
+<section data-view="home">
+  <div class="homehead">
+    <h1>Found mold at home?</h1>
+    <p class="muted">Mold is common and can happen in any home. Finding it doesn't mean anyone has done something wrong. These four short steps help you figure out what it is, whether you can clean it yourself, and who can help.</p>
+  </div>
+  <div class="homecards">
+    <a class="hc" href="#mold"><span class="num">1</span><span class="hico" data-ic="look"></span><b>Is it mold?</b><span>What it looks like, and signs of too much moisture</span></a>
+    <a class="hc" href="#before"><span class="num">2</span><span class="hico" data-ic="mask"></span><b>Before you start</b><span>Fix the moisture and keep everyone safe</span></a>
+    <a class="hc" href="#size"><span class="num">3</span><span class="hico" data-ic="size"></span><b>How big is it?</b><span>When you can clean it yourself, and when to call housing</span></a>
+    <a class="hc" href="#rooms"><span class="num">4</span><span class="hico" data-ic="house"></span><b>Room by room</b><span>What to clean, what to replace, and who can help</span></a>
+  </div>
+  <div class="banners"><a class="askcard" href="#contact"><svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="var(--accent)"/><path d="M15 13h5l2 6-3 2a14 14 0 0 0 6 6l2-3 6 2v5a2 2 0 0 1-2 2C20 33 11 24 11 15a2 2 0 0 1 2-2z" fill="var(--spot)"/></svg><span><b>Need help?</b><span class="muted">Who to contact about mold in your home.</span></span><span class="go">Who to contact →</span></a><a class="askcard" href="#ask"><svg width="40" height="40" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--accent)"/><circle cx="10" cy="11" r="3" fill="var(--spot)"/><circle cx="17" cy="9" r="2" fill="var(--spot)"/><circle cx="18" cy="17" r="3.5" fill="var(--spot)"/><circle cx="10" cy="19" r="1.6" fill="var(--spot)"/></svg><span><b>Have a question?</b><span class="muted">Ask Sporelet, your mold helper. Coming soon.</span></span><span class="go">Ask a question →</span></a></div>
+</section>
+
+<!-- STEPS -->
+<section data-view="mold" hidden>
+  <div class="sbox" id="s-what">
+    <h2 id="s-what-h" tabindex="-1"><span class="num">1</span>Is it mold?</h2>
+    <div class="two">
+      <div>
+        <ul class="leadlist">
+          <li><b>A stain or patch that is fuzzy, powdery or slimy.</b> Often black, green or grey, sometimes white or orange.</li>
+          <li><b>A musty, earthy smell,</b> sometimes before you can see anything.</li>
+          <li><b>It grows where things stay damp:</b> bathrooms, basements, around windows, and on cold outside walls and corners.</li>
+          <li><b>It spreads or comes back</b> after you wipe it, because the damp is still there.</li>
+        </ul>
+      </div>
+      <div class="hcard">
+        <h3>Signs of too much moisture</h3>
+        <ul class="list">
+          <li>Water on the inside of windows in cold weather</li>
+          <li>Water stains on ceilings or walls</li>
+          <li>Peeling or bubbling paint</li>
+          <li>Warped or swollen wood, baseboards or floors</li>
+          <li>A musty smell that doesn't go away</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gallery g4" data-ph="Black spots of mold on a painted wall|White, fuzzy mold on wood in a basement|Green and grey mold on a bathroom ceiling|Mold along window caulking and the frame"></div>
+    <div class="more1">
+      <details class="roomy">
+        <summary>Things that look like mold</summary>
+        <div class="lookrow">
+          <ul class="list">
+          <li><b>Soot</b> from candles or a wood stove: grey-black smudges that wipe off as powder.</li>
+          <li><b>Water stains:</b> brown rings. Not mold yet, but mold can follow.</li>
+          <li><b>White crust on concrete:</b> usually salt left by water coming through the wall. Not mold, but water is getting in.</li>
+          <li><b>Mildew</b> is mold. Treat it the same way.</li>
+        </ul>
+          <div class="gallery g3" data-ph="Soot above a candle or wood stove|A brown water stain on a ceiling|White salt crust on a concrete wall"></div>
+        </div>
+      </details>
+
+    </div>
+    <div class="stepnav"><a class="next" href="#before">Next: before you start →</a></div>
+  </div>
+</section>
+
+<section data-view="before" hidden>
+  <div class="sbox" id="s-start">
+    <h2 id="s-start-h" tabindex="-1"><span class="num">2</span>Before you start</h2>
+    <div class="steps" id="steps"></div>
+    <div class="two">
+      <p class="warnnote" style="border-left-color:var(--spot);background:var(--spot-soft)"><b>To protect their health, some people should stay out of the room during cleanup:</b> anyone with asthma or breathing problems or a weakened immune system, people who are pregnant, babies and children, and elders.</p>
+      <div class="vstack">
+        <div class="hcard bleach"><h3>Don't use bleach</h3><p style="font-size:15px">Unscented dish soap and water works. What matters is scrubbing the mold off, not killing it. Never mix bleach with ammonia: it makes toxic fumes.</p></div>
+      </div>
+    </div>
+    <div class="stepnav"><a class="back" href="#mold">← Back</a><a class="next" href="#size">Next: how big is it? →</a></div>
+  </div>
+</section>
+
+<section data-view="size" hidden>
+  <div class="sbox" id="s-size">
+    <h2 id="s-size-h" tabindex="-1"><span class="num">3</span>How big is it?</h2>
+    <div class="two">
+      <figure class="sqfig">
+        <svg id="sq" role="img" aria-label="Drawn to scale: a door, a 1 square metre square and a 3 square metre square."></svg>
+        <figcaption>Add up every patch. 1 m² is about a large garbage bag folded in half. 3 m² is about a 4 by 8 sheet of plywood.</figcaption>
+      </figure>
+      <div class="vstack">
+      <div class="level small">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>Small: under 1 m²</h3>
+        <p>You can usually clean it yourself, if you're feeling well and don't have breathing problems.</p>
+      </div>
+      <div class="level medium">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Medium: 1 to 3 m²</h3>
+        <p>Call housing for advice before you start. If you clean it, wear full protection and keep others out of the room.</p>
+      </div>
+      <div class="level large">
+        <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 3.5l9.5 16.5h-19z"/><path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 10v4.5M12 17.4v.1"/></svg>Large: over 3 m²</h3>
+        <p>This is a job for the housing department. Please don't clean it yourself: it can spread mold through the home.</p>
+        <p class="helpt" style="opacity:1">Call housing at any size if there was a flood or sewer backup, mold is in the furnace or vents, it keeps coming back, or it is under the paint.</p>
+      </div>
+      </div>
+    </div>
+    <details>
+          <summary>Not sure? Answer a few questions</summary>
+          <form id="checker" aria-label="Check how big the job is">
+            <fieldset>
+              <legend>How big is it, all together?</legend>
+              <label class="opt"><input type="radio" name="sz" id="sz-s" value="0"> Smaller than a folded garbage bag (under 1 m²)</label>
+              <label class="opt"><input type="radio" name="sz" id="sz-m" value="1"> Between a folded bag and a sheet of plywood (1 to 3 m²)</label>
+              <label class="opt"><input type="radio" name="sz" id="sz-l" value="2"> Bigger than a sheet of plywood (over 3 m²)</label>
+              <label class="opt"><input type="radio" name="sz" id="sz-h" value="h"> I can smell it but can't see it</label>
+            </fieldset>
+            <fieldset>
+              <legend>Tick any that are true</legend>
+              <label class="opt"><input type="checkbox" id="c-water"> There was a flood or sewer backup</label>
+              <label class="opt"><input type="checkbox" id="c-hvac"> It is in the furnace, vents, ducts or HRV</label>
+              <label class="opt"><input type="checkbox" id="c-back"> It came back after cleaning</label>
+              <label class="opt"><input type="checkbox" id="c-paint"> It is under the paint, or the drywall is soft</label>
+              <label class="opt"><input type="checkbox" id="c-soft"> It is on something soft: a mattress, couch, carpet or clothes</label>
+              <label class="opt"><input type="checkbox" id="c-risk"> Someone with asthma or breathing problems, a baby, an elder or someone who is pregnant lives here</label>
+            </fieldset>
+            <p id="live" class="sr" aria-live="polite"></p>
+            <div id="result" class="level result"></div>
+          </form>
+        </details>
+    <div class="stepnav"><a class="back" href="#before">← Back</a><a class="next" href="#rooms">Next: what to do →</a></div>
+  </div>
+</section>
+
+<section data-view="rooms" hidden>
+  <div class="sbox" id="s-rooms">
+    <h2 id="s-rooms-h" tabindex="-1"><span class="num">4</span>What to do, room by room</h2>
+    <div class="roomsplit">
+      <div class="roomleft">
+        <p class="lbl">Tap a room on the house to see what to do.</p>
+        <div class="house" id="house"></div>
+        <select class="matpick" id="matpick" aria-label="Pick a material"><option value="">Or pick a material…</option></select>
+      </div>
+      <div class="panel" id="panel" tabindex="-1"></div>
+    </div>
+    <div class="stepnav"><a class="back" href="#size">← Back</a><a class="next" href="#contact">Next: who to contact →</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section data-view="contact" hidden>
+  <div class="sbox" id="call">
+    <h2 tabindex="-1">Who to contact</h2>
+    <div class="callblank" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ASK -->
+<section data-view="ask" hidden>
+  <div class="head"><span class="eyebrow">Ask a question</span><h2>Ask Sporelet about mold in your home</h2><p class="muted">A chatbot that answers your mold questions is on the way. Until then, the steps on the home page cover the most common questions.</p></div>
+  <div class="chat">
+    <div class="chatbox">
+      <div class="chathead"><svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="var(--accent)"/><circle cx="10" cy="11" r="3" fill="var(--spot)"/><circle cx="17" cy="9" r="2" fill="var(--spot)"/><circle cx="18" cy="17" r="3.5" fill="var(--spot)"/><circle cx="10" cy="19" r="1.6" fill="var(--spot)"/></svg><b>Sporelet</b><span class="muted" style="font-size:13.5px">your mold helper</span><span class="soon">Coming soon</span></div>
+      <div class="msgs" id="msgs" aria-live="polite">
+        <div class="msg bot">Hi, I'm Sporelet! Ask me about mold in your home, like whether you can clean it yourself, what to throw out, or who to call.</div>
+      </div>
+      <form class="compose" id="compose"><label for="askq" class="sr">Your question</label><input id="askq" type="text" placeholder="Type a question…" autocomplete="off"><button type="submit">Send</button></form>
+    </div>
+    <div class="hcard">
+      <h3>Try asking</h3>
+      <div class="sugg" id="sugg"></div>
+      <p class="helpt" style="margin-top:6px">Sporelet will give general guidance, not a home inspection. If someone's health is affected, talk to the health centre or call Health811 at 811.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap fnote">
+  <p>Updated December 2026.</p>
+</div></footer>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } e.append(...kids); return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const sv = (parent, tag, a = {}, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; parent.append(e); return e; };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PH_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 2.5-2.5L20 17"/></svg>';
+const phHTML = cap => `<figure class="ph"><div class="ph-frame" aria-hidden="true">${PH_ICON}<span>Photo to add</span></div><figcaption>${esc(cap)}</figcaption></figure>`;
+$$('[data-ph]').forEach(g => { g.innerHTML = g.dataset.ph.split('|').map(phHTML).join(''); });
+
+/* ---------- one answer per material: Health Canada first ---------- */
+const ACT = { clean: 'Clean it', wash: 'Wash or throw out', discard: 'Throw it out', housing: 'Call housing' };
+const MAT = {
+  'Hard surfaces': { act: 'clean', what: 'Glass, metal, hard plastic, sealed tile and counters', how: 'Scrub with a cloth and unscented dish soap in water. Dry it quickly and fully.', note: 'Don\'t use bleach.', photo: 'Mold spots on tile or a window frame' },
+  'Painted walls': { act: 'clean', what: 'Mold only on the surface of the paint', how: 'Wipe gently with a damp cloth and a little baking soda or unscented soap. Don\'t soak the wall.', note: 'If the mold is under the paint, the drywall has to be replaced: call housing. Don\'t paint over mold.', photo: 'Black spots on the surface of a painted wall' },
+  'Drywall': { act: 'housing', what: 'Mold under the paint, or drywall that is soft or stained through', how: 'Moldy drywall can\'t be cleaned. It has to be cut out and replaced.', note: 'Don\'t cut into walls yourself.', photo: 'Drywall stained through, with mold behind the paint' },
+  'Concrete': { act: 'clean', what: 'Basement walls and floors, brick', how: 'Scrub with a stiff brush, unscented soap and warm water. Sponge it off and dry it quickly.', note: 'Move cardboard boxes off concrete floors.', photo: 'Mold and white salt crust low on a basement wall' },
+  'Wood': { act: 'clean', what: 'Framing, trim, cabinets and furniture', how: 'Scrub with unscented soap and water, then dry it quickly.', note: 'If the wood is soft or rotting, call housing.', photo: 'White, fuzzy mold on wood framing' },
+  'Carpet and underpad': { act: 'discard', what: 'Wall-to-wall carpet and the pad under it', how: 'Moldy carpet and underpad have to be cut out and thrown away. Clean and dry the floor underneath.', note: 'For a whole room of carpet, call housing.', photo: 'Mold on the underside of carpet and underpad' },
+  'Couches and cushions': { act: 'discard', what: 'Upholstered furniture and soft furnishings', how: 'Couches and cushions that got wet or moldy usually can\'t be cleaned and need to be thrown out.', note: '', photo: 'Mold spots on a couch cushion' },
+  'Mattresses and bedding': { act: 'discard', what: 'Mattresses, pillows, bedding and stuffed toys', how: 'A moldy mattress can\'t be cleaned properly, so it needs to be thrown out. Stuffed toys are the same.', note: '', photo: 'Mold on the side of a mattress that sat against a wall' },
+  'Clothes and fabric': { act: 'wash', what: 'Clothing, towels and curtains', how: 'Throw out clothes with mold growing on them. Wash nearby clothes in the hottest water that is safe for them, then dry them fully.', note: '', photo: 'Mold spots on clothing stored in a damp closet' },
+  'Paper, books and boxes': { act: 'discard', what: 'Paper, books, cardboard', how: 'Throw out moldy paper, books and cardboard boxes.', note: 'Photograph important papers and family photos first. Store things in plastic bins, not cardboard.', photo: 'Mold on cardboard boxes stored on a basement floor' },
+  'Ceiling tiles': { act: 'housing', what: 'Drop-ceiling and other soft ceiling tiles', how: 'Ceiling tiles soak up water and can\'t be cleaned. They have to be replaced.', note: 'A stain on a ceiling tile often means a leak above it.', photo: 'A stained ceiling tile with mold' },
+  'Insulation': { act: 'housing', what: 'Attic, wall and basement insulation', how: 'Moldy or wet insulation has to be removed and replaced.', note: 'Don\'t pull it out yourself: that spreads mold through the house.', photo: 'Dark mold on attic insulation' },
+  'Bathroom tile, grout and caulk': { act: 'clean', what: 'Tub and shower walls, grout lines, caulking', how: 'Scrub tiles and grout with soap and water. Run the bathroom fan during and after showers.', note: 'Cracked grout or caulking lets water behind the wall: ask housing to repair it.', photo: 'Mold on the caulking where the tub meets the wall' },
+  'Furnace, ducts and HRV': { act: 'housing', what: 'Heating, vents, ductwork and the HRV', how: 'Turn the system off and don\'t run it if there is mold inside. It needs a professional.', note: 'Don\'t try to clean inside ducts yourself.', photo: 'Dust and mold inside a vent or duct' },
+  'After a flood or sewer backup': { act: 'housing', what: 'Anything soaked by flood water or sewage', how: 'Don\'t clean it yourself. Soaked drywall, carpet and insulation have to be removed by a professional.', note: 'Stay out of standing water unless you know the power is off.', photo: 'A flooded basement after a sewer backup' }
+};
+const MATS = Object.keys(MAT);
+const card = (m, tag = 'h3') => { const d = MAT[m]; return `<article class="mat k-${d.act}">${phHTML(d.photo)}
+  <div class="mtop"><${tag}>${esc(m)}</${tag}><span class="pill p-${d.act}">${ACT[d.act]}</span></div><p class="what">${esc(d.what)}</p><p>${esc(d.how)}</p>${d.note ? `<p class="mnote">${esc(d.note)}</p>` : ''}</article>`; };
+
+const ROOMS = [
+  { id: 'attic', n: 1, x: 300, y: 112, name: 'Attic', mats: ['Insulation', 'Wood', 'Drywall'] },
+  { id: 'bath', n: 2, x: 160, y: 190, name: 'Bathroom', mats: ['Bathroom tile, grout and caulk', 'Hard surfaces', 'Painted walls', 'Drywall'] },
+  { id: 'bed', n: 3, x: 336, y: 190, name: 'Bedroom', mats: ['Mattresses and bedding', 'Clothes and fabric', 'Painted walls', 'Carpet and underpad'] },
+  { id: 'living', n: 4, x: 150, y: 285, name: 'Living room', mats: ['Couches and cushions', 'Carpet and underpad', 'Wood', 'Painted walls'] },
+  { id: 'kitchen', n: 5, x: 375, y: 285, name: 'Kitchen', mats: ['Hard surfaces', 'Wood', 'Painted walls', 'Drywall'] },
+  { id: 'base', n: 6, x: 250, y: 396, name: 'Basement', mats: ['Concrete', 'After a flood or sewer backup', 'Paper, books and boxes', 'Furnace, ducts and HRV', 'Ceiling tiles', 'Insulation'] }
+];
+
+/* ---------- pages ---------- */
+const VIEWS = ['home', 'mold', 'before', 'size', 'rooms', 'contact', 'ask'];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  $$('section[data-view]').forEach(s => s.hidden = s.dataset.view !== v);
+  $$('nav a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false'));
+  window.scrollTo({ top: 0 });
+}
+addEventListener('hashchange', route);
+
+/* ---------- house ---------- */
+(function () {
+  const box = $('#house'); const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '50 18 460 412'); s.setAttribute('role', 'group'); s.setAttribute('aria-label', 'Cross-section of a house. Choose a numbered room.'); box.append(s);
+  const L = { stroke: 'var(--house)', 'stroke-width': 2, fill: 'var(--house-fill)' };
+  sv(s, 'rect', { x: 0, y: 330, width: 560, height: 110, fill: 'var(--raised)' });
+  sv(s, 'line', { x1: 0, y1: 330, x2: 560, y2: 330, stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'path', { d: 'M70 140 L280 30 L490 140 Z', ...L });
+  sv(s, 'path', { d: 'M150 140 L280 72 L410 140', fill: 'none', stroke: 'var(--house)', 'stroke-width': 1.5, 'stroke-dasharray': '4 4' });
+  sv(s, 'rect', { x: 90, y: 140, width: 380, height: 190, ...L });
+  sv(s, 'rect', { x: 90, y: 330, width: 380, height: 90, ...L });
+  sv(s, 'line', { x1: 90, y1: 235, x2: 470, y2: 235, stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'line', { x1: 280, y1: 140, x2: 280, y2: 330, stroke: 'var(--house)', 'stroke-width': 2 });
+  for (let i = 0; i < 9; i++) sv(s, 'path', { d: `M${170 + i * 24} 140 q6 -10 12 0 q6 -10 12 0`, fill: 'none', stroke: 'var(--spot)', 'stroke-opacity': .55, 'stroke-width': 2 });
+  [0, 1, 2].forEach(i => sv(s, 'path', { d: `M${352 + i * 3} ${96 + i * 14} q-4 7 0 9 q4 -2 0 -9z`, fill: 'var(--water)' }));
+  sv(s, 'rect', { x: 108, y: 200, width: 110, height: 28, rx: 8, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'path', { d: 'M200 160 v24 m-8 -24 h16', stroke: 'var(--house)', 'stroke-width': 2, fill: 'none' });
+  for (let i = 0; i < 5; i++) sv(s, 'line', { x1: 100, y1: 158 + i * 9, x2: 230, y2: 158 + i * 9, stroke: 'var(--line)', 'stroke-width': 1 });
+  sv(s, 'line', { x1: 108, y1: 200, x2: 218, y2: 200, stroke: 'var(--spot)', 'stroke-width': 3, 'stroke-dasharray': '2 3' });
+  sv(s, 'rect', { x: 380, y: 158, width: 64, height: 46, rx: 3, fill: 'var(--accent-soft)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'line', { x1: 412, y1: 158, x2: 412, y2: 204, stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'rect', { x: 296, y: 208, width: 74, height: 20, rx: 4, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'rect', { x: 298, y: 200, width: 20, height: 10, rx: 3, fill: 'var(--house-fill)', stroke: 'var(--house)', 'stroke-width': 1.5 });
+  sv(s, 'rect', { x: 110, y: 296, width: 90, height: 26, rx: 8, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'rect', { x: 104, y: 324, width: 160, height: 6, rx: 3, fill: 'var(--accent-soft)' });
+  sv(s, 'rect', { x: 300, y: 290, width: 150, height: 40, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'rect', { x: 330, y: 246, width: 60, height: 16, rx: 3, fill: 'none', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'rect', { x: 380, y: 352, width: 46, height: 62, rx: 4, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'path', { d: 'M403 352 V300', stroke: 'var(--house)', 'stroke-width': 8, fill: 'none', 'stroke-linecap': 'round' });
+  sv(s, 'rect', { x: 120, y: 384, width: 40, height: 32, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'rect', { x: 164, y: 394, width: 30, height: 22, fill: 'var(--raised)', stroke: 'var(--house)', 'stroke-width': 2 });
+  sv(s, 'path', { d: 'M92 416 h376', stroke: 'var(--water)', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: .7 });
+  [['Bathroom', 104, 154], ['Bedroom', 290, 154], ['Living room', 104, 252], ['Kitchen', 290, 252], ['Basement', 104, 348], ['Attic', 250, 124]].forEach(([t, x, y]) => sv(s, 'text', { x, y, 'font-size': 12, 'font-family': 'var(--mono)', fill: 'var(--muted)' }, t));
+  ROOMS.forEach(r => {
+    const g = sv(s, 'g', { class: 'spot', role: 'button', tabindex: 0, 'aria-pressed': 'false', 'aria-label': `${r.n}, ${r.name}`, 'data-id': r.id });
+    sv(g, 'circle', { cx: r.x, cy: r.y, r: 16, class: 'ring' });
+    sv(g, 'circle', { cx: r.x, cy: r.y, r: 15, class: 'dot' });
+    sv(g, 'text', { x: r.x, y: r.y + 5.5, 'text-anchor': 'middle' }, String(r.n));
+    g.addEventListener('click', () => pickRoom(r.id, true));
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickRoom(r.id, true); } });
+  });
+})();
+(function () {
+  const mp = $('#matpick');
+  MATS.forEach(m => mp.append(el('option', { value: m, text: m })));
+  mp.addEventListener('change', () => { if (mp.value) showPanel(null, [mp.value], true); });
+})();
+function pickRoom(id, focus) { const r = ROOMS.find(x => x.id === id); $('#matpick').value = ''; showPanel(r, r.mats, focus); }
+function showPanel(room, mats, focus) {
+  $$('.spot, #roombtns button').forEach(g => g.setAttribute('aria-pressed', String(!!room && g.dataset.id === room.id)));
+  const p = $('#panel');
+  p.innerHTML = `<div class="phead"><h2>${room ? `<span class="num">${room.n}</span>${esc(room.name)}` : esc(mats[0])}</h2>${room ? '<p class="muted">Fix the moisture first, whatever the material.</p>' : ''}</div><div class="mats">${mats.map(m => card(m)).join('')}</div>`;
+  if (focus) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+}
+pickRoom('bath', false);
+
+(function () {
+  const ICON = {
+    water: '<path d="M22 6 C16 16 12 21 12 27 a10 10 0 0 0 20 0 c0-6-4-11-10-21z" fill="var(--water)"/><path d="M8 38 L36 10" stroke="var(--bad)" stroke-width="3" stroke-linecap="round"/>',
+    size: '<rect x="6" y="6" width="32" height="32" rx="3" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4 3"/><rect x="12" y="16" width="14" height="14" rx="2" fill="var(--spot)"/>',
+    mask: '<path d="M8 18 q14 -10 28 0 v8 q-14 14 -28 0z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><path d="M8 20 L3 16 M36 20 L41 16" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="24" r="3" fill="var(--accent)"/>',
+    scrub: '<rect x="8" y="22" width="28" height="12" rx="4" fill="var(--accent)"/><path d="M11 22 v-6 M16 22 v-7 M21 22 v-6 M26 22 v-7 M31 22 v-6" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="34" cy="10" r="3" fill="var(--water)"/><circle cx="27" cy="8" r="2" fill="var(--water)"/>',
+    check: '<circle cx="22" cy="22" r="16" fill="var(--good-soft)" stroke="var(--good)" stroke-width="2.5"/><path d="M14 22 l6 6 l11 -12" fill="none" stroke="var(--good)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  const STEPS = [
+    ['water', 'Fix the moisture', 'Find and stop the leak, condensation or damp. Report leaks to housing.'],
+    ['size', 'Check the size', 'Small patches you can clean. Bigger ones: call housing.'],
+    ['mask', 'Protect yourself', 'N95 mask, rubber gloves and goggles. Keep others out of the room.'],
+    ['scrub', 'Clean or throw out', 'Scrub hard surfaces with unscented soap and water. Soft things with mold usually need to be replaced.'],
+    ['check', 'Dry and check', 'Dry everything fully. Check again in a few weeks.']];
+  const EXTRA = {
+    look: '<circle cx="19" cy="19" r="11" fill="var(--spot-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="16" cy="17" r="2.4" fill="var(--spot)"/><circle cx="22" cy="21" r="1.8" fill="var(--spot)"/><path d="M27 27 L37 37" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round"/>',
+    house: '<path d="M6 21 L22 8 L38 21" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/><rect x="10" y="20" width="24" height="17" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5"/><circle cx="17" cy="28" r="3" fill="var(--spot)"/><rect x="24" y="26" width="6" height="11" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>'
+  };
+  $$('.hico').forEach(s => { s.innerHTML = `<svg viewBox="0 0 44 44" aria-hidden="true">${ICON[s.dataset.ic] || EXTRA[s.dataset.ic]}</svg>`; });
+  const box = $('#steps');
+  STEPS.forEach(([ic, t, d], i) => box.append(el('div', { class: 'step' }, el('span', { class: 'n', text: String(i + 1).padStart(2, '0') }), el('div', { html: `<svg viewBox="0 0 44 44" aria-hidden="true">${ICON[ic]}</svg>` }), el('h3', { text: t }), el('p', { class: 'muted', style: 'font-size:14px', text: d }))));
+})();
+
+(function () {
+  const s = $('#sq'), SC = 50, base = 196; let x = 16;
+  sv(s, 'line', { x1: 0, y1: base, x2: 600, y2: base, stroke: 'var(--line)', 'stroke-width': 2 });
+  const dw = 0.9 * SC, dh = 2.0 * SC;
+  sv(s, 'rect', { x, y: base - dh, width: dw, height: dh, rx: 3, fill: 'var(--raised)', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+  sv(s, 'circle', { cx: x + dw - 7, cy: base - dh / 2, r: 3, fill: 'var(--muted)' });
+  sv(s, 'text', { x: x + dw / 2, y: base + 22, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--muted)', 'font-family': 'var(--mono)' }, 'Door');
+  x += dw + 40;
+  [[1, '1 m²', 'Folded garbage bag', 'good'], [3, '3 m²', 'Sheet of plywood', 'spot']].forEach(([v, lab, sub, c]) => { const side = Math.sqrt(v) * SC;
+    sv(s, 'rect', { x, y: base - side, width: side, height: side, rx: 4, fill: `var(--${c}-soft)`, stroke: `var(--${c})`, 'stroke-width': 2 });
+    sv(s, 'text', { x: x + side / 2, y: base + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: 'var(--ink)', 'font-family': 'var(--display)' }, lab);
+    x += side + 60; });
+  s.setAttribute('viewBox', `0 0 ${Math.ceil(x - 20)} 226`);
+})();
+
+(function () {
+  const form = $('#checker'), out = $('#result'), live = $('#live'); let ready = false;
+  const LV = [['small', 'Small: you can clean it yourself'], ['medium', 'Medium: call housing for advice first'], ['large', 'Call the housing department']];
+  const on = id => $('#' + id).checked;
+  function judge() {
+    const p = form.querySelector('input[name=sz]:checked'), v = p ? p.value : ''; let lv = 0; const why = [], extra = [];
+    const up = (n, r) => { lv = Math.max(lv, n); why.push(r); };
+    if (v === '0') why.push('It is smaller than a folded garbage bag.');
+    if (v === '1') up(1, 'It is between a folded garbage bag and a sheet of plywood.');
+    if (v === '2') up(2, 'It is bigger than a sheet of plywood.');
+    if (v === 'h') up(1, 'You can smell it but not see it, so it may be hidden inside a wall or under the floor.');
+    if (on('c-back')) up(1, 'It came back, so the moisture problem isn\'t fixed yet.');
+    if (on('c-paint')) up(2, 'It is under the paint or in soft drywall, which has to be replaced.');
+    if (on('c-water')) up(2, 'Flood water and sewage need professional cleanup.');
+    if (on('c-hvac')) up(2, 'It is in the heating system. Turn it off and don\'t run it.');
+    if (on('c-soft')) extra.push('Soft things with mold growing on them (mattresses, couches, carpet) usually can\'t be cleaned and need to be replaced.');
+    if (on('c-risk')) extra.push('Someone in the home is more sensitive to mold. It\'s best if they stay out of the room during cleanup, and someone who is well does the work.');
+    if (!v && lv === 0) { out.className = 'level result'; out.innerHTML = '<p>Choose how big it is to see what to do.</p>'; return; }
+    out.className = 'level result ' + LV[lv][0];
+    const next = lv ? '<p><a href="#contact">Who to contact</a></p>' : '<p><a href="#rooms">See how to clean it, room by room</a></p>';
+    out.innerHTML = `<h3>${LV[lv][1]}</h3><ul>${why.map(w => `<li>${esc(w)}</li>`).join('')}</ul>${extra.map(x => `<p>${esc(x)}</p>`).join('')}${next}`;
+    if (ready) live.textContent = 'Result: ' + LV[lv][1];
+  }
+  form.addEventListener('change', judge); form.addEventListener('submit', e => e.preventDefault()); judge(); ready = true;
+})();
+
+/* ---------- sources at the bottom of each tab ---------- */
+(function () {
+  const S = {
+    hc: ['Health Canada, Guide to addressing moisture and mould indoors', 'https://www.canada.ca/en/health-canada/services/publications/healthy-living/addressing-moisture-mould-your-home.html'],
+    hcv: ['Health Canada, Ventilation and the indoor environment', 'https://www.canada.ca/en/health-canada/services/publications/healthy-living/ventilation-indoor-environment.html'],
+    isc: ['Indigenous Services Canada, Mould and your health', 'https://www.sac-isc.gc.ca/eng/1582657493726'],
+    ott: ['Ottawa Public Health, Mould', 'https://www.ottawapublichealth.ca/en/public-health-topics/mould.aspx'],
+    ccohs: ['CCOHS, Mould in the workplace', 'https://www.ccohs.ca/oshanswers/chemicals/iaq/iaq_mould.html'],
+    ncceh: ['NCCEH, Mould remediation recommendations', 'https://ncceh.ca/sites/default/files/Mould_Remediation_Evidence_Review_March_2014.pdf'],
+    epa: ['US EPA, Mold cleanup in your home', 'https://www.epa.gov/mold/mold-cleanup-your-home'],
+    cdc: ['US CDC, Mold clean up', 'https://www.cdc.gov/mold-health/about/clean-up.html'],
+    nih: ['NIH, Moisture and mold remediation SOP', 'https://ors.od.nih.gov/sr/ds/Documents/moisture-and-mold-remediation-sop.pdf']
+  };
+  const BY = { 's-what': ['hc'], 's-start': ['hc', 'cdc'], 's-size': ['hc', 'isc'], 's-rooms': ['hc', 'hcv', 'ott', 'ccohs', 'ncceh', 'epa', 'nih'] };
+  Object.entries(BY).forEach(([id, keys]) => {
+    const p = el('p', { class: 'srcline' }, 'Sources: ');
+    keys.forEach((k, i) => { if (i) p.append(' · '); p.append(el('a', { href: S[k][1], target: '_blank', rel: 'noopener', text: S[k][0] })); });
+    const box = $('#' + id), nav = box.querySelector('.stepnav'); box.insertBefore(p, nav);
+  });
+})();
+
+/* ---------- Sporelet (placeholder) ---------- */
+(function () {
+  const msgs = $('#msgs'), q = $('#askq');
+  const say = (t, who) => { msgs.append(el('div', { class: 'msg ' + who, text: t })); msgs.scrollTop = msgs.scrollHeight; };
+  function ask(t) { t = t.trim(); if (!t) return; say(t, 'me'); q.value = '';
+    setTimeout(() => say('I\u2019m not connected yet. For now, the four steps on the home page and the room-by-room guide answer most questions.', 'bot'), 300); }
+  ['Can I clean this myself?', 'Should I use bleach?', 'Do I need to throw out my mattress?', 'How do I stop mold coming back?', 'Who do I call about mold in my house?', 'Do I need a mold test?']
+    .forEach(t => { const b = el('button', { type: 'button', text: t }); b.addEventListener('click', () => ask(t)); $('#sugg').append(b); });
+  $('#compose').addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
+})();
+
+route();
+}
+</script>
+</body>
+</html>
